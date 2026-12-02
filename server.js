@@ -9,7 +9,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-
+app.use(express.static("public"));
 // Conexión con Neon
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,

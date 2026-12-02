@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Clasificación | Juego de preguntas</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor">
+            <h1>🏆 Clasificación</h1>
+            <p>Juego de preguntas</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="presentacion">
+            <h2>Los mejores jugadores</h2>
+            <p>¡Demuestra cuánto sabes y consigue el primer lugar!</p>
+        </section>
+
+        <section class="podio" id="podio">
+
+            <div class="puesto segundo">
+                <span class="medalla">🥈</span>
+                <h3 id="segundoNombre">---</h3>
+                <p id="segundoPuntos">0 puntos</p>
+            </div>
+
+            <div class="puesto primero">
+                <span class="medalla">🥇</span>
+                <h3 id="primerNombre">---</h3>
+                <p id="primerPuntos">0 puntos</p>
+            </div>
+
+            <div class="puesto tercero">
+                <span class="medalla">🥉</span>
+                <h3 id="tercerNombre">---</h3>
+                <p id="tercerPuntos">0 puntos</p>
+            </div>
+
+        </section>
+
+        <section class="tabla-contenedor">
+
+            <div class="tabla-titulo">
+                <h2>Clasificación general</h2>
+                <button id="actualizarBtn">Actualizar</button>
+            </div>
+
+            <div class="tabla-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>Jugador</th>
+                            <th>Puntuación</th>
+                            <th>Aciertos</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaPuntuaciones">
+                        <tr>
+                            <td colspan="5">Cargando clasificación...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Juego de preguntas · Clasificación global</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
