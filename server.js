@@ -25,10 +25,17 @@ app.get("/", (req, res) => {
     });
 });
 
+
 // Registrar una puntuación
 app.post("/api/puntuaciones", async (req, res) => {
     try {
-        const { nombre, puntuacion, aciertos, total_preguntas } = req.body;
+        const {
+            nombre,
+            puntuacion,
+            aciertos,
+            total_preguntas,
+            juego_id = 1
+        } = req.body;
 
         if (
             typeof nombre !== "string" ||
@@ -36,7 +43,8 @@ app.post("/api/puntuaciones", async (req, res) => {
             nombre.trim().length > 30 ||
             !Number.isInteger(puntuacion) ||
             !Number.isInteger(aciertos) ||
-            !Number.isInteger(total_preguntas)
+            !Number.isInteger(total_preguntas) ||
+            !Number.isInteger(juego_id)
         ) {
             return res.status(400).json({
                 error: "Datos inválidos"
@@ -44,6 +52,7 @@ app.post("/api/puntuaciones", async (req, res) => {
         }
 
         if (
+            ![1, 2].includes(juego_id) ||
             total_preguntas !== 10 ||
             aciertos < 0 ||
             aciertos > total_preguntas ||
@@ -56,14 +65,15 @@ app.post("/api/puntuaciones", async (req, res) => {
 
         const resultado = await pool.query(
             `INSERT INTO puntuaciones_juego
-            (nombre, puntuacion, aciertos, total_preguntas)
-            VALUES ($1, $2, $3, $4)
+            (nombre, puntuacion, aciertos, total_preguntas, juego_id)
+            VALUES ($1, $2, $3, $4, $5)
             RETURNING *`,
             [
                 nombre.trim(),
                 puntuacion,
                 aciertos,
-                total_preguntas
+                total_preguntas,
+                juego_id
             ]
         );
 
@@ -81,15 +91,27 @@ app.post("/api/puntuaciones", async (req, res) => {
     }
 });
 
-// Consultar clasificación
+
+
+// Consultar clasificación por juego
 app.get("/api/puntuaciones", async (req, res) => {
     try {
+        const juego_id = Number(req.query.juego_id ?? 1);
+
+        if (![1, 2].includes(juego_id)) {
+            return res.status(400).json({
+                error: "El juego solicitado no es válido"
+            });
+        }
+
         const resultado = await pool.query(
             `SELECT nombre, puntuacion, aciertos,
             total_preguntas, fecha
             FROM puntuaciones_juego
+            WHERE juego_id = $1
             ORDER BY puntuacion DESC, fecha ASC
-            LIMIT 100`
+            LIMIT 100`,
+            [juego_id]
         );
 
         res.json(resultado.rows);
@@ -102,6 +124,7 @@ app.get("/api/puntuaciones", async (req, res) => {
         });
     }
 });
+
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;

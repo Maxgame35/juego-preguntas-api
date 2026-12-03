@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Clasificación | Juego de preguntas</title>
+    <title>Portal | Juegos de preguntas</title>
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,71 +14,117 @@
 
     <header class="encabezado">
         <div class="contenedor">
-            <h1>🏆 Clasificación</h1>
-            <p>Juego de preguntas</p>
+            <h1>🎮 Juegos de preguntas</h1>
+            <p>¡Pon a prueba tus conocimientos!</p>
         </div>
     </header>
 
     <main class="contenedor">
 
         <section class="presentacion">
-            <h2>Los mejores jugadores</h2>
-            <p>¡Demuestra cuánto sabes y consigue el primer lugar!</p>
+            <h2>Selecciona tu aventura</h2>
+            <p>Elige uno de nuestros juegos y demuestra lo que sabes.</p>
         </section>
 
-        <section class="podio" id="podio">
+        <!-- Opciones de juegos -->
+        <section class="juegos">
 
-            <div class="puesto segundo">
-                <span class="medalla">🥈</span>
-                <h3 id="segundoNombre">---</h3>
-                <p id="segundoPuntos">0 puntos</p>
+            <div class="juego">
+                <h2>Juego 1</h2>
+                <p>Cuestionario tema 6</p>
+                <img src="img/juego1.jpg" alt="Captura del Juego 1">
+                <a href="juego1/" class="boton-juego">Jugar ahora</a>
             </div>
 
-            <div class="puesto primero">
-                <span class="medalla">🥇</span>
-                <h3 id="primerNombre">---</h3>
-                <p id="primerPuntos">0 puntos</p>
-            </div>
-
-            <div class="puesto tercero">
-                <span class="medalla">🥉</span>
-                <h3 id="tercerNombre">---</h3>
-                <p id="tercerPuntos">0 puntos</p>
+            <div class="juego">
+                <h2>Juego 2</h2>
+                <p>Cuestionario tema 5</p>
+                <img src="img/juego2.jpg" alt="Captura del Juego 2">
+                <a href="juego2/" class="boton-juego">Jugar ahora</a>
             </div>
 
         </section>
 
-        <section class="tabla-contenedor">
+        <!-- Selector de clasificación -->
+        <section class="selector-clasificacion">
 
-            <div class="tabla-titulo">
-                <h2>Clasificación general</h2>
-                <button id="actualizarBtn">Actualizar</button>
-            </div>
+            <h2>Clasificaciones</h2>
+            <p>Consulta los mejores resultados de cada juego.</p>
 
-            <div class="tabla-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Posición</th>
-                            <th>Jugador</th>
-                            <th>Puntuación</th>
-                            <th>Aciertos</th>
-                            <th>Fecha</th>
-                        </tr>
-                    </thead>
+            <select id="juegoSeleccionado">
+                <option value="1">Juego 1 - Cuestionario tema 6</option>
+                <option value="2">Juego 2 - Cuestionario tema 5</option>
+            </select>
 
-                    <tbody id="tablaPuntuaciones">
-                        <tr>
-                            <td colspan="5">Cargando clasificación...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <button id="verClasificacionesBtn">
+                Ver clasificaciones
+            </button>
+
+        </section>
+
+        <!-- Clasificación -->
+        <section id="clasificacionesSection" hidden>
+
+            <section class="presentacion">
+                <h2 id="tituloClasificacion">Los mejores jugadores</h2>
+                <p>¡Demuestra cuánto sabes y consigue el primer lugar!</p>
+            </section>
+
+            <section class="podio" id="podio">
+
+                <div class="puesto segundo">
+                    <span class="medalla">🥈</span>
+                    <h3 id="segundoNombre">---</h3>
+                    <p id="segundoPuntos">0 puntos</p>
+                </div>
+
+                <div class="puesto primero">
+                    <span class="medalla">🥇</span>
+                    <h3 id="primerNombre">---</h3>
+                    <p id="primerPuntos">0 puntos</p>
+                </div>
+
+                <div class="puesto tercero">
+                    <span class="medalla">🥉</span>
+                    <h3 id="tercerNombre">---</h3>
+                    <p id="tercerPuntos">0 puntos</p>
+                </div>
+
+            </section>
+
+            <section class="tabla-contenedor">
+
+                <div class="tabla-titulo">
+                    <h2>Clasificación general</h2>
+                    <button id="actualizarBtn">Actualizar</button>
+                </div>
+
+                <div class="tabla-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Posición</th>
+                                <th>Jugador</th>
+                                <th>Puntuación</th>
+                                <th>Aciertos</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaPuntuaciones">
+                            <tr>
+                                <td colspan="5">Selecciona un juego para consultar sus resultados.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
 
         </section>
 
         <footer>
-            <p>Juego de preguntas · Clasificación global</p>
+            <p>Juegos de preguntas · Clasificaciones</p>
         </footer>
 
     </main>

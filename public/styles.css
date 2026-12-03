@@ -1,14 +1,21 @@
 
+/* ---------- CONFIGURACIÓN GENERAL ---------- */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     font-family: Arial, sans-serif;
-    background: #f2f6fc;
-    color: #263445;
+    background: linear-gradient(135deg, #130d25, #21133d, #17102d);
+    color: #f5efff;
+    min-height: 100vh;
 }
 
 .contenedor {
@@ -17,21 +24,26 @@ body {
     margin: auto;
 }
 
+/* ---------- ENCABEZADO ---------- */
+
 .encabezado {
-    background: linear-gradient(135deg, #278bd5, #65c5f0);
+    background: linear-gradient(135deg, #51258e, #792fbd, #a044d6);
     color: white;
-    padding: 35px 0;
+    padding: 45px 0;
     text-align: center;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
 }
 
 .encabezado h1 {
-    font-size: 36px;
-    margin-bottom: 8px;
+    font-size: 38px;
+    margin-bottom: 10px;
 }
 
 .encabezado p {
-    opacity: 0.9;
+    color: #ead7ff;
 }
+
+/* ---------- PRESENTACIÓN ---------- */
 
 .presentacion {
     text-align: center;
@@ -39,13 +51,129 @@ body {
 }
 
 .presentacion h2 {
-    font-size: 28px;
-    margin-bottom: 10px;
+    font-size: 29px;
+    margin-bottom: 12px;
+    color: #e7caff;
 }
 
 .presentacion p {
-    color: #718096;
+    color: #b9a9d3;
+    line-height: 1.6;
 }
+
+/* ---------- TARJETAS DE JUEGOS ---------- */
+
+.juegos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin: 35px 0 55px;
+}
+
+.juego {
+    background: linear-gradient(145deg, #30204d, #241638);
+    border: 1px solid #593b7e;
+    border-radius: 18px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.juego:hover {
+    transform: translateY(-7px);
+    border-color: #b76aff;
+    box-shadow: 0 12px 30px rgba(155, 76, 220, 0.2);
+}
+
+.juego h2 {
+    font-size: 27px;
+    color: #d8aaff;
+    margin-bottom: 15px;
+}
+
+.juego p {
+    color: #c4b5d9;
+    margin-bottom: 25px;
+}
+
+.boton-juego {
+    display: inline-block;
+    background: linear-gradient(135deg, #873bd0, #b44ce5);
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton-juego:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 18px rgba(180, 76, 229, 0.4);
+}
+
+/* ---------- SELECTOR DE CLASIFICACIONES ---------- */
+
+.selector-clasificacion {
+    background: linear-gradient(145deg, #30204d, #241638);
+    border: 1px solid #593b7e;
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    margin: 45px 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.selector-clasificacion h2 {
+    color: #e0bdff;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.selector-clasificacion p {
+    color: #b9a9d3;
+    margin-bottom: 22px;
+}
+
+.selector-clasificacion select {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 18px;
+    padding: 13px;
+    border: 1px solid #8053a8;
+    border-radius: 9px;
+    background: #1d1430;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.selector-clasificacion select:focus {
+    outline: 2px solid #b76aff;
+}
+
+.selector-clasificacion button,
+.tabla-titulo button {
+    background: linear-gradient(135deg, #873bd0, #a94de0);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 23px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.selector-clasificacion button:hover,
+.tabla-titulo button:hover {
+    background: linear-gradient(135deg, #a34be8, #c16af0);
+    transform: translateY(-2px);
+}
+
+/* ---------- PODIO ---------- */
 
 .podio {
     display: flex;
@@ -59,18 +187,20 @@ body {
     width: 220px;
     padding: 25px 15px;
     text-align: center;
-    background: white;
+    background: linear-gradient(145deg, #35234f, #261a3a);
+    border: 1px solid #50386c;
     border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
 }
 
 .puesto h3 {
     margin: 12px 0;
     overflow-wrap: anywhere;
+    color: #f3e9ff;
 }
 
 .puesto p {
-    color: #278bd5;
+    color: #d09aff;
     font-weight: bold;
 }
 
@@ -93,11 +223,15 @@ body {
     border-top: 5px solid #c88b55;
 }
 
+/* ---------- TABLA ---------- */
+
 .tabla-contenedor {
-    background: white;
+    background: #291c40;
+    border: 1px solid #50386c;
     border-radius: 15px;
     padding: 25px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    margin-bottom: 35px;
 }
 
 .tabla-titulo {
@@ -108,17 +242,8 @@ body {
     gap: 15px;
 }
 
-.tabla-titulo button {
-    background: #278bd5;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 11px 18px;
-    cursor: pointer;
-}
-
-.tabla-titulo button:hover {
-    background: #176fae;
+.tabla-titulo h2 {
+    color: #e5caff;
 }
 
 .tabla-scroll {
@@ -134,27 +259,48 @@ table {
 th, td {
     padding: 15px;
     text-align: center;
-    border-bottom: 1px solid #e8edf3;
+    border-bottom: 1px solid #49365e;
 }
 
 th {
-    background: #edf6fc;
-    color: #3a6485;
+    background: #42275e;
+    color: #e4c5ff;
+}
+
+td {
+    color: #e0d4ee;
 }
 
 tbody tr:hover {
-    background: #f7fbff;
+    background: #39264f;
 }
+
+/* ---------- PIE DE PÁGINA ---------- */
 
 footer {
     text-align: center;
     padding: 35px 0;
-    color: #8492a6;
+    color: #9583ae;
 }
 
+/* ---------- DISEÑO RESPONSIVO ---------- */
+
 @media (max-width: 650px) {
+
     .encabezado h1 {
         font-size: 28px;
+    }
+
+    .presentacion h2 {
+        font-size: 24px;
+    }
+
+    .juegos {
+        grid-template-columns: 1fr;
+    }
+
+    .juego {
+        padding: 28px 20px;
     }
 
     .podio {
@@ -185,4 +331,20 @@ footer {
     .tabla-titulo h2 {
         font-size: 19px;
     }
+
+    .tabla-titulo {
+        flex-wrap: wrap;
+    }
+
+    .selector-clasificacion {
+        padding: 22px 15px;
+    }
+}
+.juego img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    border: 1px solid #8053a8;
 }
